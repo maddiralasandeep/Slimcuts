@@ -1,0 +1,16 @@
+# Local development PostgreSQL 18 (mirrors RDS setup)
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: slimcuts-db
+    environment:
+      POSTGRES_DB: slimcuts
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - slimcuts_pgdata:/var/lib/postgresql/data
+
+volumes:
+  slimcuts_pgdata:
